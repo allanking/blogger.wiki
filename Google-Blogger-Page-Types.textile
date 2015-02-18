@@ -1,0 +1,72 @@
+If you're only using the pageType tag to identify the Page Type this guide is for you. The pageType tag only identifies four of the seven Page Types.
+
+1) Item Page Type
+2) Static Page Type
+3) Archive Page Type
+4) Home Page Type
+5) Search Page Type
+6) Label Page Type
+7) Index Page Type
+
+Sample:
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html expr:dir="data:blog.languageDirection" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr" xmlns:og="http://ogp.me/ns#" xmlns:fb="http://ogp.me/ns/fb#">
+<head>
+<b:if cond="data:blog.pageType == &#34;archive&#34;">
+<!--Archive Page-->
+<title><data:blog.pageName/> | <data:blog.title/> Archives</title>
+<meta property="og:title" expr:content="data:blog.pageName + &#34; | Archives&#34;" />
+<meta property="og:type" content="article" />
+<meta property="og:description" name="description" expr:content="&#34;Everything we posted in &#34; + data:blog.pageName + &#34; can be found on this page. Well, everything except expired events. Expired event listings are routinely purged from the archives.&#34;" />
+<meta name="robots" content="noindex,follow" />
+</b:if>
+<b:if cond="data:blog.pageType == &#34;index&#34;">
+<b:if cond="data:blog.searchQuery">
+<!--Search Page-->
+<title><data:blog.searchQuery/> | <data:blog.title/> Search Results</title>
+<meta property="og:title" expr:content="data:blog.searchQuery + &#34; | Search Results&#34;" />
+<meta property="og:type" content="article" />
+<meta property="og:description" name="description" expr:content="&#34;Search results for query: &#34; + data:blog.searchQuery" />
+</b:if>
+<b:if cond="data:blog.searchLabel">
+<!--Label Page-->
+<title><data:blog.searchLabel/> | <data:blog.title/></title>
+<meta property="og:title" expr:content="data:blog.searchLabel" />
+<meta property="og:type" content="article" />
+<meta property="og:description" name="description" expr:content="&#34;A listing of all our posts tagged: &#34; + data:blog.searchLabel" />
+</b:if>
+<b:if cond="data:blog.searchQuery == &#34;&#34;">
+<b:if cond="data:blog.searchLabel == &#34;&#34;">
+<b:if cond="data:blog.url == data:blog.homepageUrl">
+<!--Homepage-->
+<title><data:blog.title/></title>
+<meta property="og:title" expr:content="data:blog.title" />
+<meta property="og:type" content="blog" />
+<meta property="og:description" name="description" content="" />
+<b:else/>
+<!--Index Page-->
+<title><data:blog.title/></title>
+<meta property="og:title" expr:content="data:blog.title" />
+<meta property="og:type" content="article" />
+</b:if>
+</b:if>
+</b:if>
+</b:if>
+<b:if cond="data:blog.pageType == &#34;item&#34;">
+<!--Item Page-->
+<title><data:blog.pageName/> | <data:blog.title/></title>
+<meta property="og:title" expr:content="data:blog.pageName" />
+<meta property="og:type" content="article" />
+</b:if>
+<b:if cond="data:blog.pageType == &#34;static_page&#34;">
+<!--Static Page-->
+<title><data:blog.pageName/> | <data:blog.title/></title>
+<meta property="og:title" expr:content="data:blog.pageName" />
+<meta property="og:type" content="article" />
+</b:if>
+<script type="text/javascript" src="http://apis.google.com/js/plusone.js"></script>
+<b:include data="blog" name="all-head-content" />
+<meta property="og:site_name" expr:content="data:blog.title" />
+<meta property="og:url" expr:content="data:blog.url" />
